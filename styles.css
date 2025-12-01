@@ -1,0 +1,258 @@
+/* Tipografías románticas y modernas */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Great+Vibes&display=swap');
+
+:root {
+  --primary: #ff4d6d;
+  --secondary: #ff9eb5;
+  --accent: #ffd166;
+  --bg1: #ffdde1;
+  --bg2: #ee9ca7;
+  --text-dark: #333;
+  --text-light: #fff;
+}
+
+/* Fondo dinámico con gradiente animado */
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(-45deg, var(--bg1), var(--bg2), #fad0c4, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  margin: 0;
+  padding: 20px;
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Encabezados con tipografía romántica */
+h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5em;
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 15px;
+  animation: fadeInDown 1s ease;
+}
+
+/* Tarjetas con efecto glassmorphism */
+section {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  padding: 20px;
+  margin: 20px 0;
+  width: 100%;
+  max-width: 520px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Botones con efecto brillante */
+button {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--text-light);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 20%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s ease;
+}
+
+button:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* Inputs y selects */
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1em;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px var(--secondary);
+  outline: none;
+}
+
+/* Puzzle */
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  grid-template-rows: repeat(3, 90px);
+  gap: 4px;
+  margin: 0 auto 15px;
+}
+
+.puzzle-grid div {
+  width: 90px;
+  height: 90px;
+  background-size: 270px 270px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.puzzle-grid div:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+#puzzle.completed div {
+  outline: 2px solid limegreen;
+}
+
+/* Canvas */
+canvas {
+  border: 2px dashed var(--secondary);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  width: 100%;
+  max-width: 320px;
+  transition: box-shadow 0.3s ease;
+}
+
+canvas:hover {
+  box-shadow: 0 0 15px var(--accent);
+}
+
+/* Carta */
+#letter {
+  background: linear-gradient(135deg, #fff, #ffe6f0);
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 12px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.6em;
+  color: #2b2d42; /* texto oscuro para contraste */
+  animation: fadeIn 2s ease;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2); /* da relieve */
+}
+
+/* Animaciones */
+.fade-in {
+  animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Final celebration */
+body.celebration {
+  background: radial-gradient(circle, #ffe0f0, #fff);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { background-color: #ffe0f0; }
+  50% { background-color: #fff0f5; }
+  100% { background-color: #ffe0f0; }
+}
+
+/* Responsividad */
+@media (max-width: 600px) {
+  section {
+    padding: 15px;
+    margin: 12px;
+  }
+  h2 {
+    font-size: 2em;
+  }
+  .puzzle-grid {
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+  }
+  .puzzle-grid div {
+    width: 80px;
+    height: 80px;
+    background-size: 240px 240px;
+  }
+}
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: radial-gradient(circle at top, #2b2d42, #1a1a2e, #0d0d0d);
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  overflow-x: hidden; /* solo oculta horizontal */
+  overflow-y: auto;   /* permite deslizar vertical */
+}
+
+
+/* Corazones cayendo */
+.heart {
+  position: fixed;
+  top: -50px;
+  font-size: 26px;
+  animation: fall linear forwards;
+  opacity: 0.9;
+  text-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Flores floreciendo */
+.flower {
+  position: absolute;
+  bottom: 0;
+  font-size: 30px;
+  opacity: 0;
+  animation: bloom 3s ease forwards;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+
+@keyframes bloom {
+  0% { transform: scale(0.2); opacity: 0; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}

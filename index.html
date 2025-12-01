@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camino Romántico</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <section id="stop-1" class="hidden">
+    <h2>Parada 1: Rompecabezas</h2>
+    <div id="puzzle" class="puzzle-grid"></div>
+    <button id="check-puzzle">Verificar</button>
+    <p id="puzzle-msg"></p>
+  </section>
+
+  <section id="stop-2" class="hidden">
+    <h2>Parada 2: Trivia</h2>
+    <form id="trivia-form">
+      <label for="">Inicio de nuestra Historia </label><br>
+      <input type="text" name="q1" placeholder="ejemplo: 13 de noviembre"><br>
+      <label for="">Como fue nuestro primer contacto</label><br>
+      <select name="q2" id="q2">
+        <option value="">Selecciona una respuesta</option>
+        <option value="cabello">Sostener tu Cabello</option>
+        <option value="mano">Agarrarte de la Mano</option>
+        <option value="emoji">Agarrarte el 🍑</option>
+      </select>
+      <button type="submit">Enviar</button>
+    </form>
+    <p id="trivia-msg"></p>
+  </section>
+
+  <section id="stop-3" class="hidden">
+    <h2>Parada 3: Dibujo</h2>
+    <canvas id="draw-canvas" width="300" height="300"></canvas>
+    <input type="color" id="color" value="#000000" />
+    <input type="number" id="size" value="5" min="1" max="20" />
+    <input type="text" id="signature" placeholder="Tu firma" />
+    <button id="clear">Limpiar</button>
+    <button id="save-drawing">Guardar</button>
+    <p id="draw-msg"></p>
+  </section>
+
+  <section id="stop-4" class="hidden">
+    <h2>Parada 4: Carta</h2>
+    <button id="reveal-letter">Revelar Carta</button>
+    <div id="letter" class="hidden">
+      <p id="letter-text"></p>
+    </div>
+  </section>
+
+  <section id="stop-5" class="hidden">
+    <h2>Parada 5: Final</h2>
+    <textarea id="final-message" placeholder="Escríbeme algo bonito aquí..." rows="4"></textarea>
+    <button id="finish">Espera y Escucha</button>
+    <audio id="final-song" src="music1.mp3"></audio>
+  </section>
+
+
+  <script src="app.js"></script>
+</body>
+
+</html>
